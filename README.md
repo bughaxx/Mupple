@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" />
-  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" />
-  <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" />
-  <img src="https://img.shields.io/badge/Backend-Navidrome-181717?style=flat-square&logo=navidrome&logoColor=white" />
-  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square" />
+  <img height="20" src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" />
+  <img height="20" src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" />
+  <img height="20" src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" />
+  <img height="20" src="https://img.shields.io/badge/Backend-Navidrome-181717?style=flat-square&logo=navidrome&logoColor=white" />
+  <img height="20" src="https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square" />
 </p>
 
 ---
