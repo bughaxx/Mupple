@@ -40,11 +40,11 @@ The goal is to combine the freedom of self-hosted music with a clean, modern int
 ## Screenshots
 
 <p align="center">
-<img width="864" height="1920" alt="HomeScreen" src="https://github.com/user-attachments/assets/6c93d713-f865-47d8-903c-cc2bda1edeeb" />
-<img width="864" height="1920" alt="NowPlayingScreen" src="https://github.com/user-attachments/assets/12c38f49-1708-4492-9a60-861c5d95229e" />
-<img width="864" height="1920" alt="LibraryScreen" src="https://github.com/user-attachments/assets/62453077-3e75-4032-be25-b7905e03a64d" />
-<img width="864" height="1920" alt="AlbumScreenMenu" src="https://github.com/user-attachments/assets/b179839c-44fb-4d08-823f-8702f1055c5e" />
-<img width="864" height="1920" alt="HomeScreenScrollNavbar" src="https://github.com/user-attachments/assets/68865fe9-bebc-4383-a111-6ab555656c10" />
+  <img width="180" src="https://github.com/user-attachments/assets/6c93d713-f865-47d8-903c-cc2bda1edeeb" alt="Home Screen" />
+  <img width="180" src="https://github.com/user-attachments/assets/12c38f49-1708-4492-9a60-861c5d95229e" alt="Now Playing Screen" />
+  <img width="180" src="https://github.com/user-attachments/assets/62453077-3e75-4032-be25-b7905e03a64d" alt="Library Screen" />
+  <img width="180" src="https://github.com/user-attachments/assets/b179839c-44fb-4d08-823f-8702f1055c5e" alt="Album Screen Menu" />
+  <img width="180" src="https://github.com/user-attachments/assets/68865fe9-bebc-4383-a111-6ab555656c10" alt="Home Screen Scroll Navbar" />
 </p>
 
 ## Tech Stack
