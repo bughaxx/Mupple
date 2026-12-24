@@ -129,6 +129,8 @@ Before submitting a pull request, please open an issue to discuss significant ch
 
 Mupple is proprietary software. **All rights reserved**.
 
+See the [LICENSE](LICENSE) file for details.
+
 The source code is publicly available for viewing, learning and collaboration. You are welcome to report issues and submit contributions.
 
 However, copying, redistributing or publishing modified versions of the project is not permitted without prior written permission from the author.
