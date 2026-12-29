@@ -498,16 +498,7 @@ class Navidrome(context: Context) {
                 .song()
         }
 
-    suspend fun similar(id: String) =
-        if (id.startsWith("local:") || !Sources.server) {
-            local().map { it.song }.shuffled().take(30)
-        } else {
-            get("getSimilarSongs2", "id" to id, "count" to "30")
-                .getJSONObject("similarSongs2")
-                .list("song")
-                .map { it.song() }
-                .ifEmpty { random() }
-        }
+    suspend fun similar(id: String) = smartQueue(listOf(id), count = 30)
 
     suspend fun createPlaylist(name: String) {
         get("createPlaylist", "name" to name)

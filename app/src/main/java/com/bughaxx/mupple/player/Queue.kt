@@ -54,7 +54,7 @@ fun QueueEffects(api: Navidrome, player: Player?, tick: Int) {
         if (!QueueState.autoplay || item == null || p.mediaItemCount - p.currentMediaItemIndex > 2) return@LaunchedEffect
         try {
             val queued = (0 until p.mediaItemCount).map { p.getMediaItemAt(it).mediaId }.toSet()
-            p.addMediaItems(api.similar(item.mediaId).filter { it.id !in queued && it.id !in QueueState.hidden }.take(10).map { api.mediaItem(it) })
+            p.addMediaItems(api.smartQueue((0..p.currentMediaItemIndex).map { p.getMediaItemAt(it).mediaId }.takeLast(5), queued).filter { it.id !in queued && it.id !in QueueState.hidden }.take(10).map { api.mediaItem(it) })
         } catch (e: java.io.IOException) { }
     }
     LaunchedEffect(player, QueueState.fade) {
