@@ -49,11 +49,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "v$VERSION_NAME" "Mupple-$VERSION_NAME.apk" --target "$GITHUB_SHA" --title "Mupple $VERSION_NAME" --generate-notes
       
+      
       - name: Notify Telegram
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          APK_PATH="${GITHUB_WORKSPACE}/Mupple-${VERSION_NAME}.apk"
+
+          test -f "$APK_PATH" || {
+            echo "APK not found: $APK_PATH"
+            ls -lah "$GITHUB_WORKSPACE"
+            exit 1
+          }
+
           COMMIT_SHA=$(git rev-parse --short HEAD)
           COMMIT_MESSAGE=$(git log -1 --pretty=%B)
 
@@ -61,6 +70,8 @@ jobs:
           🎵 Mupple ${VERSION_NAME}
 
           New stable release available!
+
+          Commit: <a href="https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}">${COMMIT_SHA}</a>
 
           What's new:
           ${COMMIT_MESSAGE}
@@ -75,5 +86,5 @@ jobs:
             "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
             -F "chat_id=${CHAT_ID}" \
             -F "parse_mode=HTML" \
-            -F "document=@Mupple-${VERSION_NAME}.apk" \
+            -F "document=@${APK_PATH}" \
             -F "caption=${CAPTION}"
