@@ -63,6 +63,7 @@ jobs:
 
           COMMIT_SHA=$(git rev-parse --short HEAD)
           COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+          COMMIT_MESSAGE=$(printf '%s' "${COMMIT_MESSAGE:0:500}" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
 
           CAPTION=$(cat <<EOF
           🎵 Mupple ${VERSION_NAME}
@@ -82,7 +83,7 @@ jobs:
 
           curl --fail-with-body -sS -X POST \
             "https://api.telegram.org/bot${BOT_TOKEN}/sendDocument" \
-            -F "chat_id=${CHAT_ID}" \
-            -F "parse_mode=HTML" \
-            -F "document=@${APK_PATH}" \
-            -F "caption=${CAPTION}"
+            --form-string "chat_id=${CHAT_ID}" \
+            --form-string "parse_mode=HTML" \
+            --form-string "caption=${CAPTION}" \
+            -F "document=@${APK_PATH};filename=Mupple-${VERSION_NAME}.apk"
