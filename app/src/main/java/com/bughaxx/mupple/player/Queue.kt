@@ -31,7 +31,7 @@ object QueueState {
 }
 
 fun Navidrome.mediaItem(s: Song): MediaItem {
-    val uri = android.net.Uri.parse(s.url.ifEmpty { url("stream", "id" to s.id) })
+    val uri = android.net.Uri.parse(s.url.ifEmpty { url("stream", *(listOf("id" to s.id) + Settings.streamLimit()).toTypedArray()) })
     return MediaItem.Builder().setMediaId(s.id).setUri(uri)
         .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).build())
         .setMediaMetadata(MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist)

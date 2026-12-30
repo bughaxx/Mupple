@@ -16,7 +16,10 @@ import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
 import com.kyant.backdrop.catalog.components.LiquidButton
 import kotlinx.coroutines.launch
 
-object Account { var visible by mutableStateOf(false) }
+object Account {
+    var visible by mutableStateOf(false)
+    var history by mutableStateOf(false)
+}
 
 @Composable
 fun Avatar(api: Navidrome, size: Dp, click: () -> Unit) =
@@ -46,9 +49,6 @@ fun AccountSheet(api: Navidrome) {
             if (chevron) SfIcon(R.drawable.sf_chevron_right, null, 13.dp, Color.Gray)
         }
 
-    @Composable
-    fun Note(text: String) = Text(text, Modifier.padding(20.dp, 8.dp, 20.dp, 0.dp), color = Color.Gray, fontSize = 12.sp, lineHeight = 16.sp)
-
     ModalBottomSheet({ Account.visible = false }, sheetState = sheet, shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp),
         containerColor = background, contentColor = Fg, dragHandle = null) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(.92f)) {
@@ -58,30 +58,24 @@ fun AccountSheet(api: Navidrome) {
                 LiquidButton({ close() }, backdrop, Modifier.size(52.dp), surfaceColor = card) { SfIcon(R.drawable.sf_xmark, "Close", 18.dp, Fg) }
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+                fun settings(page: String) = close { Settings.open(page) }
                 Block {
-                    Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Avatar(api, 60.dp) {}
+                    Row(Modifier.clickable { settings("sources") }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Avatar(api, 60.dp) { settings("sources") }
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                             Text(api.user.ifEmpty { "This device" }, fontSize = 17.sp)
-                            Text("Account info and settings", color = Color.Gray, fontSize = 13.sp)
+                            Text(if (api.loggedIn) "Navidrome · ${android.net.Uri.parse(api.url("ping")).host}" else "Local library", color = Color.Gray, fontSize = 13.sp, maxLines = 1)
                         }
                         SfIcon(R.drawable.sf_chevron_right, null, 13.dp, Color.Gray)
                     }
                 }
-                Block { Line("Set up Profile", Red, false) }
-                Note("Set up your profile to share your music and see what your friends are playing.")
-                Block { listOf("Subscription", "Purchase History", "Notifications", "Privacy & Access").forEach { Line(it) } }
-                Block { Line("Transfer Music from Other Services", Red, false) }
-                Note("Add music and playlists saved in other music services to your Mupple library.")
-                Row(Modifier.padding(top = 20.dp), Arrangement.spacedBy(10.dp)) {
-                    listOf("Add Money", "Redeem Code", "Send Gift Card").forEach {
-                        Box(Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(24.dp)).background(card), Alignment.Center) { Text(it, color = Red, fontSize = 12.sp) }
-                    }
-                }
                 Block {
-                    Line("Set Up Family", Red, false)
-                    Line("Music Settings") { close { Settings.visible = true } }
+                    Line("Sources & Server") { settings("sources") }
+                    Line("Listening History") { close { Account.history = true } }
+                    Line("Notifications") { settings("notifications") }
+                    Line("Privacy & Access") { settings("privacy") }
                 }
+                Block { Line("Music Settings") { settings("main") } }
             }
         }
     }

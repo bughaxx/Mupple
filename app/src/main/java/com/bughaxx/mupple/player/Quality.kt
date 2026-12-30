@@ -19,8 +19,15 @@ val Song.quality: Quality?
     get() {
         val type = suffix.lowercase()
         val mp4 = type == "m4a" || type == "mp4"
-        val atmos = channels > 2 && (type == "ec3" || type == "eac3" || (mp4 && bitRate in 384..1024))
-        val lossless = type in listOf("flac", "alac", "wav", "aif", "aiff") || (mp4 && bitDepth > 0 && bitRate > 400)
+        val atmos =
+            channels > 2 && (type == "ec3" || type == "eac3" || (mp4 && bitRate in 384..1024))
+        val lossless = type in listOf(
+            "flac",
+            "alac",
+            "wav",
+            "aif",
+            "aiff"
+        ) || (mp4 && bitDepth > 0 && bitRate > 400)
         return when {
             atmos -> Quality.Atmos
             !lossless -> null
@@ -31,13 +38,39 @@ val Song.quality: Quality?
 
 @Composable
 fun QualityBadge(quality: Quality, color: Color, modifier: Modifier = Modifier) {
+    if (!Settings.flag("badges", true)) return
     val context = LocalContext.current
-    val dolby = context.resources.getIdentifier("ic_modern_custom_0_dolbyatmos", "drawable", context.packageName)
+    val dolby = context.resources.getIdentifier(
+        "ic_modern_custom_0_dolbyatmos",
+        "drawable",
+        context.packageName
+    )
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         if (quality != Quality.Atmos) {
-            Image(painterResource(R.drawable.am_lossless_left), null, Modifier.height(9.dp), colorFilter = ColorFilter.tint(color))
-            Image(painterResource(R.drawable.am_lossless_right), null, Modifier.height(9.dp), colorFilter = ColorFilter.tint(color))
-        } else if (dolby != 0) Image(painterResource(dolby), null, Modifier.height(10.dp), colorFilter = ColorFilter.tint(color))
-        Text(" ${quality.label}", color = color, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold)
+            Image(
+                painterResource(R.drawable.am_lossless_left),
+                null,
+                Modifier.height(9.dp),
+                colorFilter = ColorFilter.tint(color)
+            )
+            Image(
+                painterResource(R.drawable.am_lossless_right),
+                null,
+                Modifier.height(9.dp),
+                colorFilter = ColorFilter.tint(color)
+            )
+        } else if (dolby != 0) Image(
+            painterResource(dolby),
+            null,
+            Modifier.height(10.dp),
+            colorFilter = ColorFilter.tint(color)
+        )
+        Text(
+            " ${quality.label}",
+            color = color,
+            fontSize = 11.sp,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }

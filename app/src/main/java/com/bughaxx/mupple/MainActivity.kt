@@ -154,6 +154,9 @@ fun App(api: Navidrome) {
             Nav.artist = null
         }
     }
+    LaunchedEffect(Account.history) {
+        if (Account.history) { stack.add(Page("Listening History", cards = { api.albumCards("recent") })); Account.history = false }
+    }
     LaunchedEffect(tab, page) { collapsed = false }
     // Scrolling down the page collapses the bar, scrolling back up restores it.
     val scroll = remember {
