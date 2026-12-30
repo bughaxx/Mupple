@@ -1,6 +1,10 @@
 # Mupple
 
 <p align="center">
+  <img width="140" alt="Mupple app icon" src="https://github.com/user-attachments/assets/adf13d81-3d73-47b1-8cb4-52729ea75714" />
+</p>
+
+<p align="center">
   <strong>A Navidrome music player for Android, inspired by Apple Music on iOS.</strong>
   <br />
   A modern listening experience for your self-hosted music library.
@@ -12,6 +16,12 @@
   <img height="20" src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" />
   <img height="20" src="https://img.shields.io/badge/Backend-Navidrome-181717?style=flat-square&logo=navidrome&logoColor=white" />
   <img height="20" src="https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square" />
+</p>
+
+ <p align="center">
+  <a href="https://t.me/MuppleApp">
+    <img src="https://img.shields.io/badge/Telegram-Join%20the%20community-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Join Mupple on Telegram" />
+  </a>
 </p>
 
 ---
