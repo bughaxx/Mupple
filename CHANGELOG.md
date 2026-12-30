@@ -32,3 +32,17 @@ Add community link and app icon to README
 
 ---
 
+<!-- commit:8faf800dbb9a387e5db6cee1077ff05234a9720b -->
+### [8faf800](https://github.com/bughaxx/Mupple/commit/8faf800dbb9a387e5db6cee1077ff05234a9720b) — 2026-12-30
+
+Fixed the Telegram updater again.
+
+---
+
+<!-- commit:89695f663b50e58fc0a7b93c2c7bd1e7b9bc063e -->
+### [89695f6](https://github.com/bughaxx/Mupple/commit/89695f663b50e58fc0a7b93c2c7bd1e7b9bc063e) — 2026-12-30
+
+Fixed the dropdown menus as they were not consitent, and added a morphing transition to look more like IOS container animation. Also fixed playback consitency with UPNP (timing was off sometimes) and play/pause button consitency with UPNP.
+
+---
+
