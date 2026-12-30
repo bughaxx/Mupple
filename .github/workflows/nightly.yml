@@ -122,8 +122,8 @@ jobs:
             exit 1
           fi
 
-          COMMIT_SHA=$(git rev-parse --short HEAD)
-          COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+          COMMIT_SHA=$(git rev-parse --short "$GITHUB_SHA")
+          COMMIT_MESSAGE=$(git show -s --format=%B "$GITHUB_SHA")
           COMMIT_MESSAGE=$(printf '%s' "${COMMIT_MESSAGE:0:500}" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
 
           CAPTION=$(cat <<EOF
