@@ -18,19 +18,19 @@ import androidx.compose.ui.unit.*
 import coil.compose.AsyncImage
 import org.json.JSONObject
 
-private class Release(val card: Card, val explicit: Boolean, val created: String, val caption: String)
-private class Feed(val albums: List<Release> = emptyList(), val songs: List<Pair<Song, Boolean>> = emptyList(), val released: List<Card> = emptyList())
+private class NewAlbum(val card: Card, val explicit: Boolean, val created: String, val caption: String)
+private class Feed(val albums: List<NewAlbum> = emptyList(), val songs: List<Pair<Song, Boolean>> = emptyList(), val released: List<Card> = emptyList())
 
 private suspend fun feed(api: Navidrome): Feed {
     if (!Sources.server) {
         val cards = api.albumCards("newest").take(30)
         val songs = cards.take(8).flatMap { c -> c.page.load().take(2) }.map { it to false }
-        return Feed(cards.map { Release(it, false, "", "Recently added to this device") }, songs)
+        return Feed(cards.map { NewAlbum(it, false, "", "Recently added to this device") }, songs)
     }
     val raw = api.get("getAlbumList2", "type" to "newest", "size" to "60").getJSONObject("albumList2").list("album")
     val albums = raw.map { a ->
         val caption = listOfNotNull(a.optString("genre").ifEmpty { null }, a.optInt("year").takeIf { it > 0 }?.toString(), "${a.optInt("songCount")} songs").joinToString(" · ")
-        Release(api.albumCard(a), a.optString("explicitStatus") == "explicit", a.optString("created"), caption)
+        NewAlbum(api.albumCard(a), a.optString("explicitStatus") == "explicit", a.optString("created"), caption)
     }
     val songs = raw.take(8).flatMap { a ->
         api.get("getAlbum", "id" to a.getString("id")).getJSONObject("album").list("song")
@@ -60,7 +60,7 @@ private fun Heading(text: String, click: () -> Unit) =
     }
 
 @Composable
-private fun Covers(api: Navidrome, releases: List<Release>, open: (Page) -> Unit) =
+private fun Covers(api: Navidrome, releases: List<NewAlbum>, open: (Page) -> Unit) =
     LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         items(releases) { r ->
             Column(Modifier.width(172.dp).holdable(r.card.target()) { open(r.card.page) }) {
@@ -128,7 +128,7 @@ fun NewScreen(api: Navidrome, open: (Page) -> Unit, play: Play) {
         }
         if (data.released.isNotEmpty()) item {
             Heading("Recent Releases") { open(Page("Recent Releases", cards = { data.released })) }
-            Covers(api, data.released.map { Release(it, false, "", "") }, open)
+            Covers(api, data.released.map { NewAlbum(it, false, "", "") }, open)
         }
     }
 }
