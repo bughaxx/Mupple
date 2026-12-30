@@ -51,13 +51,13 @@ private fun Modifier.slot(s: Slot): Modifier {
 private var lastTab by mutableIntStateOf(0)
 @Composable
 fun BottomBar(
-    tab: Int, collapsed: Boolean, backdrop: Backdrop, player: Player?, item: MediaItem?, playing: Boolean,
+    tab: Int, collapsed: Boolean, opened: Boolean, backdrop: Backdrop, player: Player?, item: MediaItem?, playing: Boolean,
     query: String, onQuery: (String) -> Unit, art: Modifier, open: () -> Unit, select: (Int) -> Unit
 ) {
     if (tab < 4) lastTab = tab
 
     val keyboard = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
-    val mode = if (collapsed && !keyboard) Mode.Compact else if (tab == 4) Mode.Search else Mode.Full
+    val mode = if (collapsed && !keyboard) Mode.Compact else if (tab == 4 && !opened) Mode.Search else Mode.Full
 
     val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == Activity.RESULT_OK) {
@@ -107,7 +107,7 @@ fun BottomBar(
                     Modifier.wrapContentWidth(Alignment.Start, unbounded = true)
                         .width(all - 72.dp)
                 ) {
-                    NavBar(lastTab, backdrop, select)
+                    if (tab == 4) PlainNavBar(backdrop, select) else NavBar(lastTab, backdrop, select)
                 }
             }
 
@@ -118,15 +118,14 @@ fun BottomBar(
             ) {
                 Box(
                     Modifier.size(small).glass(backdrop).clickable {
-                        select(if (tab == 4) lastTab else tab)                    },
+                        select(if (opened) 0 else if (tab == 4) lastTab else tab)                    },
                     Alignment.Center
                 ) {
                     SfIcon(
-                        TabIcons[lastTab],
+                        if (opened) TabIcons[0] else TabIcons[lastTab],
                         "Back",
                         26.dp,
-                        if (mode == Mode.Search) Fg else Accent
-                    )
+                        if (tab == 4) Fg else Accent                    )
                 }
             }
         }
@@ -142,7 +141,7 @@ fun BottomBar(
                     painterResource(R.drawable.ic_modern_navigation_search),
                     "Search",
                     Modifier.align(Alignment.Center).size(26.dp),
-                    Fg
+                    if (tab == 4) Accent else Fg
                 )
             } else {
                 Row(
@@ -259,3 +258,13 @@ fun BottomBar(
         }
     }
 }
+@Composable
+private fun PlainNavBar(backdrop: Backdrop, select: (Int) -> Unit) =
+    Row(Modifier.height(64.dp).glass(backdrop), verticalAlignment = Alignment.CenterVertically) {
+        listOf("Home", "New", "Radio", "Library").forEachIndexed { i, label ->
+            Column(Modifier.weight(1f).clickable { select(i) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                SfIcon(TabIcons[i], null, 26.dp, Fg)
+                Text(label, color = Fg, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }

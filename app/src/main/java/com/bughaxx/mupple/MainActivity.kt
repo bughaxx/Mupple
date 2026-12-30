@@ -207,7 +207,7 @@ fun App(api: Navidrome) {
                             if (pg != null) SongsPage(api, pg, open, ::play)
                             else when (t) {
                                 0 -> Home(api, open, ::play)
-                                1 -> NewScreen(api)
+                                1 -> NewScreen(api, open, ::play)
                                 2 -> RadioScreen(api, open, ::play)
                                 3 -> Library(api, open) { tab = 4 }
                                 else -> Search(api, open, ::play, query)
@@ -224,8 +224,8 @@ fun App(api: Navidrome) {
             ) {
                 AnimatedVisibility(true) {
                     BottomBar(
-                        tab, collapsed, glass, player, item, playing, query, { query = it },
-                        Modifier.miniArt(), { expanded = true }) { if (it == 4 && tab == 4 && collapsed) collapsed = false else { tab = it; stack.clear(); collapsed = false } }
+                        tab, collapsed, tab == 4 && stack.isNotEmpty(), glass, player, item, playing, query, { query = it },
+                        Modifier.miniArt(), { expanded = true }) { if (it == 4 && tab == 4 && collapsed && stack.isEmpty()) collapsed = false else { tab = it; stack.clear(); collapsed = false } }
                 }
             }
         }
