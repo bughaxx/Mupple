@@ -9,3 +9,10 @@ Created the New page and an automatic changelog, fixed the search bar shape when
 
 ---
 
+<!-- commit:574b9adf1dc631ff46492ab2525ec083ea3650a5 -->
+### [574b9ad](https://github.com/bughaxx/Mupple/commit/574b9adf1dc631ff46492ab2525ec083ea3650a5) — 2026-12-30
+
+Reworked the log in screen to match IOS more
+
+---
+
