@@ -127,7 +127,10 @@ jobs:
           fi
 
           COMMIT_SHA=$(git rev-parse --short "$GITHUB_SHA")
-          COMMIT_MESSAGE=$(git show -s --format=%B "$GITHUB_SHA")
+          COMMIT_MESSAGE=$(git show -s --format=%B "$GITHUB_SHA" | \
+          sed -e 's/&/\&amp;/g' \
+              -e 's/</\&lt;/g' \
+              -e 's/>/\&gt;/g')
           COMMIT_MESSAGE=$(printf '%s' "${COMMIT_MESSAGE:0:500}" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
 
           CAPTION=$(cat <<EOF
@@ -138,7 +141,7 @@ jobs:
           Commit: <a href="https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}">${COMMIT_SHA}</a>
 
           What's new:
-          ${COMMIT_MESSAGE}
+          <pre>${COMMIT_MESSAGE}</pre>
 
           📦 <a href="https://github.com/${GITHUB_REPOSITORY}/releases/tag/nightly">GitHub Nightly Release</a>
 
