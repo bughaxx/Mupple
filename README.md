@@ -105,20 +105,24 @@ Mupple is actively evolving. Here's what's planned:
 - [ ] Bit-perfect audio output.
 - [ ] Improved playback performance.
 - [ ] Automatic scrolling when reordering the queue.
+- [x] UPNP Remote volume.
+- [ ] Add Casting support.
 
 ### Library & Discovery
 - [ ] Improved search with artist and album results.
-- [ ] Search history.
+- [x] Search history.
 - [ ] Background library synchronization with WorkManager.
 - [ ] Offline downloads.
-- [ ] Local audio file support.
+- [x] Local audio file support.
 - [ ] Album descriptions and sharing.
 
 ### Interface & Experience
 - [ ] Refine the lyrics experience.
-- [ ] Fix New and Radio tabs.
+- [x] Fix New and Radio tabs, and settings screen.
 - [ ] Further Now Playing UI refinements.
 - [ ] Reduce UI lag and improve animations.
+- [ ] Add haptic feedbacks.
+- [ ] Add in-app updates.
 
 ## Design Inspiration
 
