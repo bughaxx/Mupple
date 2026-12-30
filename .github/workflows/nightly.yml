@@ -3,6 +3,10 @@ name: Nightly
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.github/**/*.yml'
+      - '.github/**/*.yaml'
   workflow_dispatch:
 
 permissions:
