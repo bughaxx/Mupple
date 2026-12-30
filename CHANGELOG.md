@@ -25,3 +25,10 @@ Updated commit SHA and message retrieval to use GITHUB_SHA.
 
 ---
 
+<!-- commit:8f410ca56a365fa796086e5fce466945dbab04b8 -->
+### [8f410ca](https://github.com/bughaxx/Mupple/commit/8f410ca56a365fa796086e5fce466945dbab04b8) — 2026-12-30
+
+Add community link and app icon to README
+
+---
+
