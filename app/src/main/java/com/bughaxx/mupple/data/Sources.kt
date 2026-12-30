@@ -13,6 +13,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.*
@@ -25,7 +29,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.unit.*
+import coil.compose.AsyncImage
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
 import com.kyant.backdrop.catalog.components.LiquidButton
@@ -105,6 +111,55 @@ fun SourceToggles(backdrop: Backdrop) {
 }
 
 @Composable
+fun AppleTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    password: Boolean = false
+) {
+    var focused by remember { mutableStateOf(false) }
+
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier
+            .fillMaxWidth()
+            .background(
+                Color.White.copy(alpha = 0.07f),
+                RoundedCornerShape(18.dp)
+            )
+            .border(
+                1.dp,
+                if (focused) Red.copy(alpha = 0.7f)
+                else Color.White.copy(alpha = 0.09f),
+                RoundedCornerShape(18.dp)
+            )
+            .padding(horizontal = 18.dp, vertical = 17.dp)
+            .onFocusChanged { focused = it.isFocused },
+        singleLine = true,
+        textStyle = TextStyle(
+            color = Fg,
+            fontSize = 16.sp
+        ),
+        visualTransformation = if (password)
+            PasswordVisualTransformation()
+        else VisualTransformation.None,
+        decorationBox = { innerTextField ->
+            Box {
+                if (value.isEmpty()) {
+                    Text(
+                        placeholder,
+                        color = Color.Gray,
+                        fontSize = 16.sp
+                    )
+                }
+                innerTextField()
+            }
+        }
+    )
+}
+@Composable
 fun Setup(api: Navidrome, finished: () -> Unit) {
     var step by remember { mutableIntStateOf(0) }
     var server by remember { mutableStateOf("") }
@@ -120,19 +175,52 @@ fun Setup(api: Navidrome, finished: () -> Unit) {
     fun end() { Sources.finish(); finished() }
 
     CompositionLocalProvider(LocalContentColor provides Fg) {
-        Column(Modifier.fillMaxSize().background(background).safeDrawingPadding().imePadding().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().background(background).safeDrawingPadding().imePadding().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (step == 0) {
+                Text(
+                    "Welcome to Mupple",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 15.dp, bottom = 2.dp),
+                    lineHeight = 40.sp,
+                    textAlign = TextAlign.Center,
+                    color = Red,
+                    style = TextStyle(
+                        fontSize = 40.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-1.2).sp,
+                        textGeometricTransform = TextGeometricTransform(
+                            scaleX = 1.30f
+                        )
+                    ))
+            }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.padding(vertical = 48.dp).size(120.dp).clip(RoundedCornerShape(28.dp)).background(Red), Alignment.Center) {
-                    Icon(Icons.Rounded.MusicNote, null, Modifier.size(72.dp), Color.White)
+                Box(Modifier.padding(vertical = 48.dp).size(120.dp), Alignment.Center) {
+                    AsyncImage(R.mipmap.ic_launcher, null, Modifier.size(110.dp))
                 }
                 Text(if (step == 0) "Choose Your Music" else "Connect Your Server", fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text(if (step == 0) "Play files from this device, your Navidrome server, or both." else "Sign in to Navidrome or any Subsonic server.",
                     Modifier.padding(vertical = 14.dp), color = Color.Gray, fontSize = 18.sp, textAlign = TextAlign.Center)
                 if (step == 0) SourceToggles(toggles)
                 else {
-                    OutlinedTextField(server, { server = it }, Modifier.fillMaxWidth(), label = { Text("Server address") }, singleLine = true)
-                    OutlinedTextField(user, { user = it }, Modifier.fillMaxWidth(), label = { Text("Username") }, singleLine = true)
-                    OutlinedTextField(password, { password = it }, Modifier.fillMaxWidth(), label = { Text("Password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+                    AppleTextField(
+                        value = server,
+                        onValueChange = { server = it },
+                        placeholder = "Server address"
+                    )
+
+                    AppleTextField(
+                        value = user,
+                        onValueChange = { user = it },
+                        placeholder = "Username"
+                    )
+
+                    AppleTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        placeholder = "Password",
+                        password = true
+                    )
                     Text(error, color = Red, textAlign = TextAlign.Center)
                 }
             }
