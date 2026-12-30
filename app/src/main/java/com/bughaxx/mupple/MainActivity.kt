@@ -2,6 +2,7 @@
 
 package com.bughaxx.mupple
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.geometry.Offset
@@ -43,6 +44,7 @@ import kotlinx.coroutines.launch
 val Accent = Color(0xFFFF2D55)
 
 class MainActivity : ComponentActivity() {
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: android.view.KeyEvent) = castKey(event) || super.dispatchKeyEvent(event)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -154,6 +156,7 @@ fun App(api: Navidrome) {
             Nav.artist = null
         }
     }
+    LaunchedEffect(Menu.go) { Menu.go?.let { stack.add(it); expanded = false; Menu.go = null } }
     LaunchedEffect(Account.history) {
         if (Account.history) { stack.add(Page("Listening History", cards = { api.albumCards("recent") })); Account.history = false }
     }
@@ -170,7 +173,7 @@ fun App(api: Navidrome) {
     }
     val glass = rememberLayerBackdrop { drawRect(background); drawContent() }
     val item = remember(tick, player) { player?.currentMediaItem }
-    val playing = remember(tick, player) { player?.isPlaying == true }
+    val playing = remember(tick, player) { if (Cast.device != null) player?.playWhenReady == true else player?.isPlaying == true }
     BackHandler(expanded || stack.isNotEmpty() || tab != 0) {
         if (expanded) expanded = false
         else if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex)

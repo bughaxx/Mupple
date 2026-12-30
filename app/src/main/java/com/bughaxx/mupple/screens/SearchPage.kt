@@ -129,7 +129,7 @@ fun Search(api: Navidrome, open: (Page) -> Unit, play: Play, query: String) {
                     Text(h.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 17.sp)
                     Text(if (h.artist.isEmpty()) h.kind else "${h.kind} · ${h.artist}", color = Color.Gray, maxLines = 1, fontSize = 15.sp)
                 }
-                if (target != null) IconButton({ Menu.anchor = 400f; Menu.target = target }) { Icon(Icons.Rounded.MoreHoriz, "More") }
+                if (target != null) MoreButton(target, Fg)
                 else Icon(Icons.Rounded.ChevronRight, null, tint = Color.Gray)
             }
             HorizontalDivider(Modifier.padding(start = 86.dp), color = Panel)

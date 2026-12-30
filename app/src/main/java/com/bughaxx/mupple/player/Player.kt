@@ -68,7 +68,7 @@ fun FullPlayer(api: Navidrome, player: Player, item: MediaItem, tick: Int, liked
     }
     val words by key(item.mediaId) { load(item.mediaId, emptyList<Line>()) { lyrics(api, item.mediaId, "${item.mediaMetadata.title}", "${item.mediaMetadata.artist}") } }
     val song by key(item.mediaId) { load<Song?>(item.mediaId, null) { api.song(item.mediaId) } }
-    val playing = remember(tick) { player.isPlaying }
+    val playing = remember(tick) { if (Cast.device != null) player.playWhenReady else player.isPlaying }
     val duration = player.duration.coerceAtLeast(1)
     fun time(ms: Long) = "%d:%02d".format(ms / 60000, ms / 1000 % 60)
     val offset = remember { androidx.compose.animation.core.Animatable(0f) }
