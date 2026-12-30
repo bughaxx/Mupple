@@ -16,3 +16,12 @@ Reworked the log in screen to match IOS more
 
 ---
 
+<!-- commit:8fb19488d331d30cdfdd2fe08a38d42b43874568 -->
+### [8fb1948](https://github.com/bughaxx/Mupple/commit/8fb19488d331d30cdfdd2fe08a38d42b43874568) — 2026-12-30
+
+Refactor commit SHA and message extraction
+
+Updated commit SHA and message retrieval to use GITHUB_SHA.
+
+---
+
