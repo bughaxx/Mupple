@@ -46,3 +46,10 @@ Fixed the dropdown menus as they were not consitent, and added a morphing transi
 
 ---
 
+<!-- commit:e12986cb9f884f58fe82a91e3b95eadf034ef3ad -->
+### [e12986c](https://github.com/bughaxx/Mupple/commit/e12986cb9f884f58fe82a91e3b95eadf034ef3ad) — 2026-12-31
+
+Added Bit Perfect output with respective settings, and audio quality indicator when the Lossless/Dolby Atmos badge is pressed in the player.
+
+---
+
