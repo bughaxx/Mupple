@@ -12,9 +12,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.*
 
 enum class Quality(val label: String) { Lossless("Lossless"), HiRes("Hi-Res Lossless"), Atmos("Dolby Atmos") }
 
+val Song.detail: String?
+    get() = if (bitDepth > 0 && samplingRate > 0) "$bitDepth-bit / ${
+        java.text.DecimalFormat(
+            "0.#",
+            java.text.DecimalFormatSymbols(java.util.Locale.US)
+        ).format(samplingRate / 1000.0)
+    } kHz" else null
 val Song.quality: Quality?
     get() {
         val type = suffix.lowercase()
@@ -37,7 +46,7 @@ val Song.quality: Quality?
     }
 
 @Composable
-fun QualityBadge(quality: Quality, color: Color, modifier: Modifier = Modifier) {
+fun QualityBadge(quality: Quality, color: Color, modifier: Modifier = Modifier, detail: String? = null) {
     if (!Settings.flag("badges", true)) return
     val context = LocalContext.current
     val dolby = context.resources.getIdentifier(
@@ -45,7 +54,8 @@ fun QualityBadge(quality: Quality, color: Color, modifier: Modifier = Modifier) 
         "drawable",
         context.packageName
     )
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    var expanded by remember(detail) { mutableStateOf(false) }
+    Row(modifier.clickable(detail != null) { expanded = !expanded }, verticalAlignment = Alignment.CenterVertically) {
         if (quality != Quality.Atmos) {
             Image(
                 painterResource(R.drawable.am_lossless_left),
@@ -66,7 +76,7 @@ fun QualityBadge(quality: Quality, color: Color, modifier: Modifier = Modifier) 
             colorFilter = ColorFilter.tint(color)
         )
         Text(
-            " ${quality.label}",
+            " ${if (expanded && detail != null) detail else quality.label}",
             color = color,
             fontSize = 11.sp,
             lineHeight = 14.sp,

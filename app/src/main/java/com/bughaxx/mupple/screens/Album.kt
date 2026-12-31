@@ -130,8 +130,7 @@ fun AlbumScreen(api: Navidrome, page: Page, play: Play) {
                                     color = ink.copy(.6f),
                                     fontSize = 13.sp
                                 )
-                                quality?.let { QualityBadge(it, ink.copy(.6f)) }
-                            }
+                                quality?.let { QualityBadge(it, ink.copy(.6f), detail = songs.map { s -> s.detail }.distinct().singleOrNull()) }                            }
                         }
                         Row(
                             Modifier.padding(vertical = 18.dp),

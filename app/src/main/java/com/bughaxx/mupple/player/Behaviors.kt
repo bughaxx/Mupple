@@ -8,7 +8,7 @@ import androidx.media3.common.Player
 
 fun applyBehaviors(context: Context, player: Player): AutoCloseable {
     QueueState.autoplay = Settings.flag("autoplay", false)
-    QueueState.fade = Settings.flag("fade", false)
+    QueueState.fade = Settings.flag("fade", false) && !BitPerfect.enabled
     player.addListener(object : Player.Listener {
         override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
             if (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.mediaItemIndex != newPosition.mediaItemIndex &&

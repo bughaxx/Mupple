@@ -42,7 +42,7 @@ class PlaybackService : MediaSessionService() {
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
         Settings.init(this)
         val renderers =
-            DefaultRenderersFactory(this).setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
+            HiFiRenderersFactory(this).setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
                 .setEnableAudioFloatOutput(Settings.flag("float", true))
         val player = ExoPlayer.Builder(this, renderers).setAudioAttributes(audio, true)
             .setHandleAudioBecomingNoisy(true).build()

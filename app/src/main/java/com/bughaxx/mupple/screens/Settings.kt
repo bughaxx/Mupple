@@ -48,6 +48,7 @@ object Settings {
     fun num(key: String, default: Int) = numbers[key] ?: prefs?.getInt(key, default) ?: default
     fun chooseNum(key: String, v: Int) { numbers[key] = v; prefs?.edit()?.putInt(key, v)?.apply() }
     fun streamLimit(): List<Pair<String, String>> {
+        if (flag("bitperfect", false)) return emptyList()
         val network = app?.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager ?: return emptyList()
         val max = num(if (network.isActiveNetworkMetered) "maxData" else "maxWifi", 0)
         return if (max > 0) listOf("maxBitRate" to "$max") else emptyList()
@@ -167,15 +168,24 @@ fun SettingsScreen(api: Navidrome) {
                             Soon("Crossfade", "AI DJ Mix")
                         }
                         "quality" -> {
-                            Block { Bitrate("Max bitrate on Wi-Fi", "maxWifi"); Bitrate("Max bitrate on mobile data", "maxData") }
-                            Note("Applies to songs added to the queue from now on.")
+                            val on = BitPerfect.enabled
+                            Note("AUDIO ENGINE")
                             Block {
-                                Flag("24-bit output", "float", true)
-                                Flag("Lossless & Dolby badges", "badges", true)
-                                Line("Equalizer") { system(Intent("android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL").putExtra("android.media.extra.PACKAGE_NAME", context.packageName).putExtra("android.media.extra.AUDIO_SESSION", 0)) }
+                                Flag("Bit-Perfect Output", "bitperfect", false) { if (it) QueueState.fade = false }
+                                Line("Status", if (on) BitPerfect.status else "Off")
+                                Line("USB DAC", BitPerfect.dac(context)?.productName?.toString() ?: "None")
+                                Line("Sample rate & bit depth", if (on) "Automatic" else "Android mixer")
                             }
-                            Note("24-bit output applies after Mupple restarts.")
-                            Soon("Volume levelling (ReplayGain)", "Bit-perfect USB output")
+                            Note(if (on) BitPerfect.detail + " Restart Mupple after switching this on." else "Sends the decoded samples to a USB DAC without mixing or resampling.")
+                            Block { Bitrate("Max bitrate on Wi-Fi", "maxWifi"); Bitrate("Max bitrate on mobile data", "maxData") }
+                            Note("Bitrate limits are ignored in bit-perfect mode.")
+                            Note("AUDIO PROCESSING")
+                            Block {
+                                Line("Equalizer (system)", if (on) "Off" else "Open") { if (!BitPerfect.enabled) system(Intent("android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL").putExtra("android.media.extra.PACKAGE_NAME", context.packageName).putExtra("android.media.extra.AUDIO_SESSION", 0)) }
+                                Line("Fade", if (QueueState.fade) "On" else "Off")
+                                listOf("ReplayGain", "Crossfade", "Crossfeed", "Volume Normalization", "Upsampling", "DSP Effects").forEach { Line(it, "Off", Color.Gray) }
+                            }
+                            Block { Flag("24-bit output", "float", true); Flag("Lossless & Dolby badges", "badges", true) }
                         }
                         "output" -> {
                             val prefs = remember { context.getSharedPreferences("cast", Context.MODE_PRIVATE) }
