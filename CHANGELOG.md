@@ -53,3 +53,10 @@ Added Bit Perfect output with respective settings, and audio quality indicator w
 
 ---
 
+<!-- commit:e5054767723d2095a9adb608b7bab9ca919fd723 -->
+### [e505476](https://github.com/bughaxx/Mupple/commit/e5054767723d2095a9adb608b7bab9ca919fd723) — 2026-12-31
+
+Added a Bit Perfect compatibility checker in settings to infrom the user about his phone compatibilty with the Bit Perfect output setting.
+
+---
+
