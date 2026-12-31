@@ -73,7 +73,7 @@ object Settings {
 
 private val titles = mapOf("main" to "Music", "sources" to "Sources & Server", "library" to "Library", "playback" to "Playback",
     "transitions" to "Transitions", "quality" to "Audio Quality", "output" to "Output", "downloads" to "Downloads", "cache" to "Cache",
-    "appearance" to "Appearance", "lyrics" to "Lyrics", "notifications" to "Notifications", "privacy" to "Privacy & Access")
+    "appearance" to "Appearance", "lyrics" to "Lyrics", "notifications" to "Notifications", "privacy" to "Privacy & Access", "device" to "Audio Capabilities")
 
 @OptIn(coil.annotation.ExperimentalCoilApi::class)
 @Composable
@@ -99,7 +99,7 @@ fun SettingsScreen(api: Navidrome) {
     fun Line(label: String, value: String = "", color: Color = Fg, chevron: Boolean = true, click: (() -> Unit)? = null) =
         Row(Modifier.fillMaxWidth().clickable(click != null) { click?.invoke() }.padding(horizontal = 20.dp).height(56.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(label, Modifier.weight(1f), color = color, fontSize = 16.sp)
-            Text(value, Modifier.padding(end = 8.dp), color = Color.Gray, fontSize = 15.sp)
+            Text(value, Modifier.padding(end = 8.dp).widthIn(max = 180.dp), color = Color.Gray, fontSize = 15.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             if (chevron && click != null) SfIcon(R.drawable.sf_chevron_right, null, 12.dp, Color.Gray)
         }
     @Composable
@@ -186,6 +186,7 @@ fun SettingsScreen(api: Navidrome) {
                                 listOf("ReplayGain", "Crossfade", "Crossfeed", "Volume Normalization", "Upsampling", "DSP Effects").forEach { Line(it, "Off", Color.Gray) }
                             }
                             Block { Flag("24-bit output", "float", true); Flag("Lossless & Dolby badges", "badges", true) }
+                            Block { Go("device") }
                         }
                         "output" -> {
                             val prefs = remember { context.getSharedPreferences("cast", Context.MODE_PRIVATE) }

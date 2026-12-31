@@ -52,6 +52,10 @@ object BitPerfect {
     private fun request(audio: AudioManager, device: AudioDeviceInfo, rate: Int, mask: Int, encoding: Int): Int? {
         val wanted = if (encoding == C.ENCODING_PCM_16BIT) listOf(AudioFormat.ENCODING_PCM_16BIT, AudioFormat.ENCODING_PCM_32BIT, AudioFormat.ENCODING_PCM_24BIT_PACKED)
         else listOf(AudioFormat.ENCODING_PCM_32BIT, AudioFormat.ENCODING_PCM_24BIT_PACKED)
+        if (audio.getSupportedMixerAttributes(device).none { it.mixerBehavior == AudioMixerAttributes.MIXER_BEHAVIOR_BIT_PERFECT }) {
+            set("Incompatible", "This phone offers no bit-perfect mode. A direct USB driver is needed.")
+            return null
+        }
         val supported = audio.getSupportedMixerAttributes(device).filter {
             it.mixerBehavior == AudioMixerAttributes.MIXER_BEHAVIOR_BIT_PERFECT && it.format.sampleRate == rate && it.format.channelMask == mask
         }
