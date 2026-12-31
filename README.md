@@ -7,7 +7,7 @@
 <p align="center">
   <strong>A Navidrome music player for Android, inspired by Apple Music on iOS.</strong>
   <br />
-  A modern listening experience for your self-hosted music library.
+  Modern listening experience for your self-hosted music library.
 </p>
 
 <p align="center">
